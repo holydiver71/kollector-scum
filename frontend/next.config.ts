@@ -9,9 +9,8 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
   images: {
-    // Next.js image optimisation requires a Node.js server; Cloudflare Pages runs on
-    // the edge runtime so we disable server-side optimisation here. Images are
-    // already served optimally from Cloudflare R2 via the Worker.
+    // Images are already served optimally from Cloudflare R2 via the Worker, so
+    // Next.js server-side optimisation is not needed.
     unoptimized: true,
     remotePatterns: [
       {
@@ -32,12 +31,6 @@ const nextConfig: NextConfig = {
         protocol: 'http',
         hostname: 'localhost',
         pathname: '/cover-art/**',
-      },
-     {
-        // Allow Coolify staging host for direct image links served by the API
-        protocol: 'https',
-        hostname: 'api-staging.kollector-skum.com',
-        pathname: '/**',
       },
       {
         // Allow Cloudflare Worker domains used as image proxy/public gateway

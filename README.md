@@ -2,25 +2,36 @@
 
 kollector-scrum is a music collection web app used to catalogue a user's music collection.
 
-## Getting Started
+## Running the app
 
-See the full Getting Started guide in [documentation/Getting Started.md](documentation/Getting%20Started.md).
-# or: ./backend/scripts/run-api-local.sh --local
-```
+The UI and API run on your own machine. The database is hosted by Supabase, and cover art is
+stored in Cloudflare R2. Nothing is deployed to a server.
 
-- Install and run frontend:
+First-time setup:
+
+1. Copy `.env.example` to `.env` and fill in `KOLLECTOR_PROD_DB_URL`, the `R2_PROD__*` values and
+   the `Google__*` values.
+2. Create `frontend/.env.local`:
+
+   ```
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:5072
+   NEXT_PUBLIC_GOOGLE_CLIENT_ID=<same value as Google__ClientId>
+   ```
+
+3. Install the frontend dependencies: `npm --prefix frontend ci`
+
+Then start everything from the repo root:
 
 ```bash
-cd frontend
-npm ci
-npm run dev
+./start-local.sh
 ```
 
-Or from the repo root:
+Open http://localhost:3000. Press Ctrl+C to stop both servers.
 
-```bash
-npm --prefix frontend ci
-npm --prefix frontend run dev
-```
+This uses the live database, so any change you make in the app is real. To work against a local
+PostgreSQL database instead, run `./backend/scripts/run-api-local.sh --local` and
+`npm --prefix frontend run dev` in separate terminals.
 
-Security note: do not commit your real `.env`. Use GitHub Secrets for CI and only export secrets to local files temporarily.
+See [documentation/Getting Started.md](documentation/Getting%20Started.md) for more detail.
+
+Security note: do not commit your real `.env`.
